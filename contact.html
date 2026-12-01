@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | موقع دراكولا والسلطان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <!-- شريط التنقل الموحد -->
+        <nav class="navbar">
+            <div class="logo">دراكولا والسلطان 👑</div>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="projects.html">المشاريع والأدوات</a></li>
+                <li><a href="contact.html" class="active">تواصل معنا</a></li>
+            </ul>
+        </nav>
+
+        <!-- مقدمة صفحة التواصل -->
+        <section class="page-header">
+            <h1>تواصل معنا 📞</h1>
+            <p>يسعدنا تواصلكم معنا دائماً. أرسل استفسارك وسيتواصل معك دراكولا والسلطان فوراً.</p>
+        </section>
+
+        <!-- معلومات الاتصال المباشر -->
+        <section class="about-section">
+            <h2>معلومات التواصل المباشر</h2>
+            <p>👑 <strong>إدارة الموقع:</strong> دراكولا والسلطان</p>
+            <div class="contact-box">
+                <span>أرقام الهاتف / واتساب:</span><br>
+                <a href="tel:01508670112" class="phone-number">01508670112</a>
+                <span> | </span>
+                <a href="tel:01125627764" class="phone-number">01125627764</a>
+            </div>
+        </section>
+
+        <!-- نموذج التواصل عبر واتساب -->
+        <section class="contact-wrapper">
+            <form id="contact-form">
+                <h3>أرسل رسالة مباشرة عبر واتساب</h3>
+                <input type="text" id="visitor-name" placeholder="اكتب اسمك هنا..." required>
+                <input type="tel" id="visitor-phone" placeholder="رقم هاتفك للتواصل..." required>
+                <textarea id="visitor-message" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+                <button type="submit" class="submit-btn">إرسال عبر واتساب 💬</button>
+            </form>
+
+            <div id="success-message" class="hidden">
+                جاري تحويلك إلى واتساب لإرسال رسالتك إلى دراكولا والسلطان... ✅
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const contactForm = document.getElementById('contact-form');
+        const successMsg = document.getElementById('success-message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('visitor-name').value;
+            const phone = document.getElementById('visitor-phone').value;
+            const message = document.getElementById('visitor-message').value;
+
+            const myWhatsAppNumber = "201508670112";
+            const fullText = `مرحباً، لدي رسالة من صفحة التواصل بموقع دراكولا والسلطان:%0A*الاسم:* ${name}%0A*رقم الهاتف:* ${phone}%0A*الرسالة:* ${message}`;
+            const whatsappUrl = `https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent(fullText).replace(/%250A/g, '%0A')}`;
+
+            contactForm.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+            contactForm.reset();
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
